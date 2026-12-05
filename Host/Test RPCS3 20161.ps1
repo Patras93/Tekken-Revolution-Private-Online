@@ -5,7 +5,7 @@ $repoRoot = Split-Path -Parent $hostDir
 $configPath = Join-Path $hostDir 'host_config.json'
 $rpcnExe = Join-Path $repoRoot 'local_rpcn\rpcn.exe'
 
-Write-Host '=== TEST PATRAS1993 v2.2.2 / RPCS3 (rozne buildy) ==='
+Write-Host '=== TEST PATRAS1993 v2.2.4 / RPCS3 (rozne buildy) ==='
 Write-Host ''
 
 if (-not (Test-Path -LiteralPath $configPath)) {
@@ -88,6 +88,11 @@ if(-not(Get-Process rpcs3 -ErrorAction SilentlyContinue)){
     Start-Sleep -Seconds 3
 }
 $evidence=Get-Rpcs3Evidence
+$detectedBuild = [regex]::Match($evidence,'(?i)0\.0\.\d+-\d+(?:-[a-f0-9]{8})?')
+if ($detectedBuild.Success) { Write-Host ('Wykryty RPCS3: ' + $detectedBuild.Value) }
+else { Write-Host 'Nie udalo sie odczytac numeru RPCS3. Nie jest to blokada.' }
+Write-Host 'Punkt odniesienia: RPCS3 0.0.44-20687-118e184e, protokol 34.'
+Write-Host 'Test lokalny sprawdza srodowisko, nie potwierdza uzgodnienia protokolu ani PvP.'
 $versionOk = Test-Path -LiteralPath $rpcs3Exe
 Result 'RPCS3 EXE (bez blokady buildu)' $versionOk
 Write-Host 'UWAGA: test srodowiska nie potwierdza udanej walki PvP. Wykonaj test gry osobno.'
@@ -104,7 +109,7 @@ if(Test-Path $patchConfig){
 Result 'Private Match ON' $privateMatchOk
 
 $rpcnVersion=Get-RpcnActualVersion $rpcnExe
-Result 'RPCN 1.12.1 / nowy protokol' ($rpcnVersion -eq '1.12.1') $rpcnVersion
+Result 'RPCN 1.12.1 / protokol 34' ($rpcnVersion -eq '1.12.1') $rpcnVersion
 
 $rpcnDirect=$false
 if(Test-Path $rpcnConfig){
@@ -134,9 +139,9 @@ $ok=$versionOk -and (Test-Path $game) -and (Test-Path $patch) -and $privateMatch
 
 Write-Host ''
 if($ok){
-    Write-Host 'TEST PATRAS1993 v2.2.2: PASS.'
+    Write-Host 'TEST PATRAS1993 v2.2.4: PASS.'
     Write-Host 'Backend HTTPS 443 nie jest wymagany.'
     exit 0
 }
-Write-Host 'TEST PATRAS1993 v2.2.2: FAIL.'
+Write-Host 'TEST PATRAS1993 v2.2.4: FAIL.'
 exit 2

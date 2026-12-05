@@ -11,7 +11,14 @@ if ($hostIp -notmatch '^100\.(?:[0-9]{1,3}\.){2}[0-9]{1,3}$') {
     throw 'Nieprawidlowy adres Tailscale.'
 }
 
-$preferredRpcs3 = 'E:\instalacje gier\rpcs3-v0.0.43-20146-4d88114c_win64\rpcs3.exe'
+$previousGuestConfig = Join-Path $PSScriptRoot 'guest_config.json'
+$preferredRpcs3 = $null
+if (Test-Path -LiteralPath $previousGuestConfig) {
+    try {
+        $saved = Get-Content -LiteralPath $previousGuestConfig -Raw | ConvertFrom-Json
+        if ($saved.rpcs3_directory) { $preferredRpcs3 = Join-Path ([string]$saved.rpcs3_directory) 'rpcs3.exe' }
+    } catch { Write-Host 'Nie mozna odczytac poprzedniej konfiguracji RPCS3. Szukam instalacji.' }
+}
 $candidates = @(
     $preferredRpcs3,
     (Get-Command rpcs3.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue),
@@ -262,7 +269,7 @@ $configPath = Join-Path $PSScriptRoot 'guest_config.json'
 } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding UTF8
 
 Write-Host ''
-Write-Host 'GUEST v2.2.2 GOTOWY.'
+Write-Host 'GUEST v2.2.4 GOTOWY.'
 Write-Host "RPCS3: $detectedBuild"
 Write-Host 'Tekken Revolution: NPUB31250 01.05'
 Write-Host 'Patch: Patras1993 Revolution Runtime Patches'

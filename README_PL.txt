@@ -1,161 +1,42 @@
-TEKKEN REVOLUTION PRIVATE ONLINE - PATRAS1993 v2.2.2 RPCN DIRECT
+TEKKEN REVOLUTION PRIVATE ONLINE - PATRAS1993 v2.2.4
+RPCN DIRECT - 2026-12-05
 
-========================================
-ARCHITEKTURA v2.2.0
-========================================
+WERSJE
+- Tekken Revolution NPUB31250, aktualizacja gry 01.05.
+- RPCS3 0.0.44-20687-118e184e (punkt odniesienia z 2026-12-05).
+- RPCN 1.12.1, protokol 34.
+- Kod RPCS3 118e184ea067a5c9792b3de1263444214446a145 oraz RPCN 1.12.1 deklaruja protokol 34.
+- Zgodnosc protokolu sprawdzona w kodzie; logowanie, eventy i PvP na nowym buildzie wymagaja testu na Windows.
+- Brak sztywnej blokady buildu RPCS3. Nie cofamy emulatora.
 
-Tekken Revolution NPUB31250 dziala bez infrastruktury TekkenBTB.
+ARCHITEKTURA
+Wlasny RPCN, Tailscale, natywny patch RPCS3.
+Brak backendu HTTPS, launchera/hooka TekkenBTB i domen BTB w HOSTS.
+Host uzywa RPCN 127.0.0.1. Guest laczy sie bezposrednio z adresem Tailscale hosta, TCP 31313 i UDP 3657.
+Oficjalne paczki HOST i GUEST nie zawieraja gry ani emulatora.
+HOST zawiera zweryfikowany RPCN 1.12.1. W kodzie zrodlowym nie przechowujemy starego rpcn.exe 1.10.0; Setup pobierze brakujacy RPCN po sprawdzeniu SHA256.
 
-Host:
-- prywatny RPCN 1.10.0 / protocol 32,
-- Tailscale,
-- natywny patch RPCS3,
-- brak backendu HTTPS,
-- brak launchera/hooka BTB,
-- brak domen BTB w Windows HOSTS.
+AKTUALIZACJA ISTNIEJACEJ INSTALACJI
+1. Zamknij gre i RPCS3. Wykonaj Host\Backup Patras1993.cmd i zatrzymaj HOST.
+2. Rozpakuj nowa paczke HOST na dotychczasowa instalacje, NIE kasujac local_rpcn ani host_config.json. Zachowaj baze, cert.pem, key.pem i konfiguracje.
+3. Zaktualizuj RPCS3 w dotychczasowym katalogu oficjalnym updaterem (https://rpcs3.net/download). Zachowaj dev_hdd0, config i patches.
+4. Uruchom Host\Start Patras1993 Host.cmd. Setup jest potrzebny tylko przy nowej instalacji lub zmianie sciezki.
+5. Rozpakuj GUEST na jego dotychczasowa instalacje, zachowujac guest_config.json. Zaktualizuj RPCS3 w dotychczasowym katalogu i uruchom Start Online Guest.cmd.
+6. Sprawdz logowanie RPCN, eventy, Private Match i walke HOST-GUEST. Host\Diagnose RPCN Protocol.cmd pokazuje log uzgodnienia protokolu. Host\Test RPCS3 Current.cmd sprawdza srodowisko; PASS nie oznacza potwierdzonego PvP.
 
-Guest:
-- RPCS3,
-- Tekken Revolution NPUB31250 01.05,
-- Tailscale,
-- bezposrednie polaczenie RPCN do adresu Tailscale hosta,
-- natywny patch RPCS3.
+NOWA INSTALACJA
+HOST: Tailscale -> Host\Setup Patras1993 Host.cmd jako administrator -> Host\Start Patras1993 Host.cmd.
+GUEST: Tailscale -> Setup Online Guest.cmd jako administrator -> adres hosta -> konto RPCN na prywatnym serwerze -> Private Match ON.cmd przy zamknietym RPCS3 -> Start Online Guest.cmd.
+Nie potrzebujesz publicznego IP ani backendu TCP 443.
 
-Backend TCP 443 nie jest wymagany.
-
-========================================
-HOST
-========================================
-
-1. Zainstaluj i polacz Tailscale.
-2. Uruchom jako administrator:
-   Host\Setup Patras1993 Host.cmd
-3. Uruchom:
-   Host\Start Patras1993 Host.cmd
-4. Podaj kolezance adres Tailscale 100.x.x.x.
-
-Setup:
-- sprawdza RZECZYWISTA wersje rpcn.exe,
-- wymaga RPCN 1.10.0 / protocol 32,
-- automatycznie naprawia stary RPCN,
-- instaluje natywny patch NPUB31250,
-- ustawia RPCN hosta na 127.0.0.1,
-- usuwa historyczne aliasy BTB z Windows HOSTS,
-- otwiera TCP 31313 i UDP 3657,
-- nie uruchamia ani nie instaluje backendu HTTPS.
-
-========================================
-GUEST
-========================================
-
-1. Dolacz do tej samej sieci Tailscale.
-2. Uruchom jako administrator:
-   Guest\Setup Online Guest.cmd
-3. Podaj adres Tailscale hosta.
-4. Przy pierwszym polaczeniu utworz konto RPCN na prywatnym serwerze Patras1993.
-5. Zamknij RPCS3 i uruchom:
-   Guest\Private Match ON.cmd
-6. Uruchom:
-   Guest\Start Online Guest.cmd
-
-Guest laczy RPCN bezposrednio do:
-100.x.x.x:31313
-
-Nie potrzebuje zadnych domen BTB ani backendu 443.
-
-========================================
 PRIVATE MATCH
-========================================
+HP obu graczy nie spada, czas rundy nieskonczony, 5 wygranych rund, do 9 rund, Final Round przy 4:4.
+Patche NPUB31250 pozostaly bez zmian. Setup zachowuje istniejacy odmienny patch zarowno na HOST, jak i GUEST.
 
-Preset:
-- HP obu graczy nie spada,
-- czas rundy jest nieskonczony,
-- pierwszego do 5 wygranych rund,
-- maksymalnie 9 rund,
-- Final Round przy 4:4.
-
-========================================
-ZWERYFIKOWANE WERSJE
-========================================
-
-RPCS3 preferowany:
-0.0.43-20161-96ccd89c
-
-Pelny commit RPCS3:
-96ccd89cd6931c32e66ef5c5e4f823e210c24c15
-
-RPCS3 fallback:
-0.0.43-20147-dfc0542a
-
-RPCN:
-1.10.0
-protocol 32
-
-Tekken Revolution:
-NPUB31250
-01.05
-
-========================================
-POTWIERDZONE 2026-10-02
-========================================
-
-- prywatny RPCN dziala,
-- konto Patras1993 uwierzytelnia sie na prywatnym RPCN,
-- Tekken Revolution wchodzi do online,
-- Private Match dziala,
-- Tailscale host/guest dziala,
-- po usunieciu domen BTB z HOSTS gra nadal dziala,
-- backend HTTPS 443 nie jest potrzebny do polaczenia online.
-
-Wykryty i naprawiony blad:
-rpcn_version.txt wskazywal 1.10.0, ale faktyczny rpcn.exe byl 1.8.7.
-Od v2.2.0 Setup i Start sprawdzaja rzeczywista wersje rpcn.exe.
-
-========================================
 BACKUP
-========================================
+Host\Backup Patras1993.cmd zachowuje m.in. baze kont RPCN, klucze, ustawienia i dane gry. Backup jest prywatny.
+Host\Restore Patras1993.cmd sluzy do odtworzenia kopii.
+Nie kasuj bazy, certyfikatow i kluczy przy aktualizacji.
 
-Host\Backup Patras1993.cmd
-
-Backup zawiera:
-- Host,
-- local_rpcn wraz z prywatna baza kont i kluczami,
-- local_patch,
-- wazne ustawienia RPCS3,
-- dev_hdd0\home,
-- informacje Tailscale.
-
-Nie zawiera:
-- calej gry,
-- calego RPCS3,
-- backendu HTTPS, bo v2.2.0 go nie uzywa.
-
-Backup jest prywatny: zawiera baze kont RPCN i klucze.
-
-Restore:
-Host\Restore Patras1993.cmd
-
-========================================
 DOSTEPNOSC
-========================================
-
-Skrypty sa tekstowe, klawiaturowe i przygotowane pod NVDA.
-Komunikaty podaja stan RPCN, Tailscale i patcha bez potrzeby odczytu elementow graficznych.
-
-
-========================================
-AKTUALIZACJA v2.2.2 (2026-10-16)
-========================================
-
-- Usunieto blokade dwoch starych buildow RPCS3 w Guest.
-- Instalator Guest nie nadpisuje odmiennego, dzialajacego patcha gry.
-- Start Guest nie wymaga starego pliku markera wersji emulatora.
-- Przycisk Update RPCS3 nie instaluje juz starej kompilacji 20161.
-- Test Host nie zapisuje falszywego markera wersji 20161.
-- Zachowano RPCN DIRECT, Tailscale, NPUB31250 01.05 i reguly Private Match.
-- Aktualizacja paczki NIE zawiera ani gry, ani plikow emulatora.
-
-UWAGA: lista zweryfikowanych 2 pazdziernika buildow w starszej
-sekcji to archiwalny wynik testow, a nie aktualne wymaganie.
-Uzytkownik potwierdzil dzialanie eventow na nowszym RPCS3.
-Pelne PvP z drugim graczem wymaga osobnego testu.
+Skrypty tekstowe do obslugi klawiatura i NVDA.

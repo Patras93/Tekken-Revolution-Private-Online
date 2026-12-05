@@ -1,0 +1,12 @@
+TEKKEN REVOLUTION PRIVATE ONLINE v2.2.4 - 2026-12-05
+
+- Aktualny punkt odniesienia: RPCS3 0.0.44-20687-118e184e (5 grudnia).
+- Potwierdzono w kodzie zrodlowym: RPCS3 i RPCN 1.12.1 uzywaja protokolu 34.
+- Zachowano RPCN 1.12.1, Tailscale, konta, Private Match oraz patche NPUB31250.
+- Usunieto sztywna stara sciezke RPCS3 z Setup HOST/GUEST; preferowana jest zapisana konfiguracja.
+- HOST Setup nie nadpisuje juz odmiennego istniejacego patcha.
+- Dodano aktualna nazwe testu HOST i odczyt numeru buildu.
+- Usunieto stary RPCN 1.10.0 z galezi main; workflow i Setup pobieraja 1.12.1 z kontrola SHA256.
+- Uaktualniono dokumentacje i komunikaty; paczki nie zawieraja gry ani RPCS3.
+- Brak downgradu emulatora. Nie kasuj local_rpcn, kont, certyfikatow, kluczy i konfiguracji.
+- Test logowania, eventow i PvP na Windows z buildem 20687 nadal wymagany.

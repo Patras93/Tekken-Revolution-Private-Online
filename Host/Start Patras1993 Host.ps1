@@ -37,7 +37,7 @@ function UdpPortOpen([int]$Port) {
     try { return [bool](Get-NetUDPEndpoint -LocalPort $Port -ErrorAction Stop) } catch { return $false }
 }
 
-Write-Host '=== PATRAS1993 HOST v2.2.0 ==='
+Write-Host '=== PATRAS1993 HOST v2.2.4 ==='
 Write-Host "Katalog: $repo"
 
 $tailscaleCmd=Get-Command tailscale.exe -ErrorAction SilentlyContinue
@@ -52,7 +52,7 @@ if($actual -ne $requiredRpcnVersion){
     throw "RPCN rzeczywisty to v$actual, wymagany v$requiredRpcnVersion. Uruchom Setup Patras1993 Host.cmd jako administrator."
 }
 [IO.File]::WriteAllText($rpcnVersionFile,$actual,[Text.UTF8Encoding]::new($false))
-Write-Host "RPCN rzeczywista wersja: $actual (aktualny protokol RPCN)"
+Write-Host "RPCN rzeczywista wersja: $actual (protokol RPCN 34)"
 
 if(-not(Test-Path $rpcnCert) -or -not(Test-Path $rpcnKey)){
     Write-Host 'RPCN: generowanie cert.pem/key.pem...'
@@ -93,7 +93,7 @@ Write-Host ('RPCN TCP 31313: '+$(if($tcp){'OK'}else{'BLAD'}))
 Write-Host ('RPCN UDP 3657 : '+$(if($udp){'OK'}else{'BLAD'}))
 Write-Host 'Backend HTTPS 443: NIEPOTRZEBNY'
 Write-Host ''
-Write-Host 'Patras1993 Host v2.2.0 uruchomiony.'
+Write-Host 'Patras1993 Host v2.2.4 uruchomiony.'
 Write-Host 'Architektura: RPCN DIRECT + Tailscale.'
 Write-Host ('Logi: '+$logDir)
 

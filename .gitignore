@@ -10,3 +10,9 @@ local_rpcn/rpcn.exe.before-*.bak
 local_rpcn/db/
 local_rpcn/tus_data/
 local_backend/server.log
+
+# RPCN jest pobierany z oficjalnego wydania, po kontroli SHA256.
+local_rpcn/rpcn.exe
+local_rpcn/rpcn_version.txt
+local_rpcn/rpcn.exe.backup-*
+Guest/guest_config.json

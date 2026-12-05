@@ -1,5 +1,5 @@
 TEKKEN REVOLUTION PRIVATE ONLINE - GUEST
-v2.2.2 RPCN DIRECT - AKTUALNY RPCS3
+v2.2.4 RPCN DIRECT - RPCS3 0.0.44
 
 ========================================
 CO MUSISZ MIEC
@@ -83,7 +83,9 @@ Backend HTTPS 443, launcher BTB i domeny BTB nie sa potrzebne.
 RPCS3 I PATCH EVENTOW
 ========================================
 
-Dzialajacy nowszy RPCS3 pozostaw bez zmian.
+Punkt odniesienia 2026-12-05: RPCS3 0.0.44-20687-118e184e, protokol RPCN 34.
+Host RPCN 1.12.1 rowniez uzywa protokolu 34. Brak testu PvP na tym buildzie.
+Aktualizuj emulator w dotychczasowym katalogu przez oficjalny mechanizm.
 Setup i Start Guest nie wymuszaja wersji 20161 ani 20147.
 Setup NIE nadpisuje odmiennego patcha znajdujacego sie w RPCS3.
 Jesli uzywasz wlasnego dzialajacego patcha eventow, pozostanie na miejscu.

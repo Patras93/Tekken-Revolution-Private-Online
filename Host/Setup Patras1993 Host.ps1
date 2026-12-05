@@ -6,7 +6,13 @@ $rpcnDir = Join-Path $repoRoot 'local_rpcn'
 $rpcnExe = Join-Path $rpcnDir 'rpcn.exe'
 $rpcnVersionFile = Join-Path $rpcnDir 'rpcn_version.txt'
 $hostConfigFile = Join-Path $root 'host_config.json'
-$preferredRpcs3 = 'E:\instalacje gier\rpcs3-v0.0.43-20146-4d88114c_win64\rpcs3.exe'
+$preferredRpcs3 = $null
+if (Test-Path -LiteralPath $hostConfigFile) {
+    try {
+        $saved = Get-Content -LiteralPath $hostConfigFile -Raw | ConvertFrom-Json
+        if ($saved.rpcs3_directory) { $preferredRpcs3 = Join-Path ([string]$saved.rpcs3_directory) 'rpcs3.exe' }
+    } catch { Write-Host 'Nie mozna odczytac poprzedniej konfiguracji RPCS3. Szukam instalacji.' }
+}
 
 $requiredRpcnVersion = '1.12.1'
 
@@ -53,7 +59,7 @@ function Get-RpcnActualVersion {
     }
 }
 
-function Install-Rpcn1100 {
+function Install-RequiredRpcn {
     Write-Host "RPCN: instalacja wersji $requiredRpcnVersion (aktualny protokol RPCN)."
     Write-Host 'RPCN: pobieranie oficjalnego rpcn-win.zip...'
 
@@ -117,7 +123,7 @@ Write-Host "RPCN rzeczywisty: $actualRpcn"
 
 if (-not (Test-Path -LiteralPath $rpcnExe) -or $actualRpcn -ne $requiredRpcnVersion) {
     Write-Host "RPCN: wymagana naprawa do v$requiredRpcnVersion (aktualny protokol RPCN)."
-    Install-Rpcn1100
+    Install-RequiredRpcn
     $actualRpcn = Get-RpcnActualVersion -Path $rpcnExe
 }
 else {
@@ -186,7 +192,12 @@ if (-not (Test-Path -LiteralPath $nativePatchSource)) {
     throw "Brak natywnego patcha Revolution: $nativePatchSource"
 }
 New-Item -ItemType Directory -Path $patchDir -Force | Out-Null
-Copy-Item -LiteralPath $nativePatchSource -Destination $nativePatchTarget -Force
+if (-not (Test-Path -LiteralPath $nativePatchTarget)) {
+    Copy-Item -LiteralPath $nativePatchSource -Destination $nativePatchTarget
+    Write-Host 'Patch Revolution: zainstalowany.'
+} elseif ((Get-FileHash -LiteralPath $nativePatchSource -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $nativePatchTarget -Algorithm SHA256).Hash) {
+    Write-Host 'Patch Revolution: zachowano istniejacy odmienny patch. Sprawdz eventy i Private Match.'
+}
 
 $configLines = @()
 if (Test-Path -LiteralPath $patchConfigPath) {
@@ -286,4 +297,4 @@ Write-Host "RPCS3: $rpcs3Exe"
 Write-Host "Tekken Revolution: $gameEboot"
 Write-Host 'Architektura: RPCN DIRECT + Tailscale + natywny patch RPCS3.'
 Write-Host 'Backend/launcher BTB: NIE UZYWANY.'
-Write-Host 'PATRAS1993 HOST SETUP v2.2.0 GOTOWY.'
+Write-Host 'PATRAS1993 HOST SETUP v2.2.4 GOTOWY.'
